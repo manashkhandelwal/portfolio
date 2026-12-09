@@ -162,7 +162,7 @@ export function Hero() {
             <div className="flex items-center justify-between bg-fg/[0.03] px-5 py-3">
               <span className="text-xs text-muted">Shipping log</span>
               <a href={profile.links.github} target="_blank" rel="noreferrer" className="font-mono text-xs text-muted hover:text-fg">
-                400+ commits this year
+                450+ commits this year
               </a>
             </div>
           </div>

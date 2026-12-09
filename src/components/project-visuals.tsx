@@ -116,7 +116,7 @@ export function OlympiadVisual() {
       <div className="flex items-center justify-between rounded-2xl border border-line bg-bg px-4 py-2.5 font-mono text-[11px]">
         <span className="text-muted">patna/master.xlsx</span>
         <span>
-          50,000<span className="text-accent">+</span> forms
+          53,567 forms
         </span>
       </div>
     </div>

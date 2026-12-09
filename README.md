@@ -43,7 +43,7 @@ All optional. Without them the site still works; the chat and form show a friend
 | `CONTACT_TO_EMAIL`, `MAIL_FROM_EMAIL`, `MAIL_FROM_NAME` | Where contact messages go and who they're sent from. |
 | `BREVO_API_KEY` (+ optional `BREVO_LIST_ID`) | Contact form email via Brevo's API (`MAIL_FROM_EMAIL` must be a verified Brevo sender). |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Contact form email via SMTP, used when there's no Brevo key. |
-| `NEXT_PUBLIC_SITE_URL` | The live URL, for SEO/OpenGraph (e.g. `https://your-site.vercel.app`). |
+| `NEXT_PUBLIC_SITE_URL` | The live URL, for SEO/OpenGraph (`https://manashkhandelwal.vercel.app`). |
 
 The chat answers only from `profile.ts` + `knowledge.ts`, streams its reply, and allows 20 questions per 10 minutes per IP.
 The contact form allows 5 messages per hour per IP and has a honeypot field against bots.

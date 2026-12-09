@@ -35,14 +35,29 @@ function addresses() {
   return { to, from, fromName: process.env.MAIL_FROM_NAME || "Portfolio" };
 }
 
+let brevoSenderCache: string | null = null;
+
+/** MAIL_FROM_EMAIL, or else the first active verified sender on the Brevo account. */
+async function brevoFrom(headers: Record<string, string>): Promise<string | undefined> {
+  if (process.env.MAIL_FROM_EMAIL) return process.env.MAIL_FROM_EMAIL;
+  if (brevoSenderCache) return brevoSenderCache;
+  const res = await fetch("https://api.brevo.com/v3/senders", { headers });
+  const json = (await res.json().catch(() => ({}))) as { senders?: { email: string; active: boolean }[] };
+  brevoSenderCache = json.senders?.find((s) => s.active)?.email ?? null;
+  return brevoSenderCache ?? undefined;
+}
+
 async function sendViaBrevo(m: ContactMessage) {
-  const { to, from, fromName } = addresses();
-  const { subject, text, html } = render(m);
   const headers = {
     "api-key": process.env.BREVO_API_KEY!,
     "Content-Type": "application/json",
     accept: "application/json",
   };
+  const to = process.env.CONTACT_TO_EMAIL;
+  const from = await brevoFrom(headers);
+  if (!to || !from) throw new Error("CONTACT_TO_EMAIL and a verified Brevo sender (MAIL_FROM_EMAIL) are needed");
+  const fromName = process.env.MAIL_FROM_NAME || "Portfolio";
+  const { subject, text, html } = render(m);
 
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
