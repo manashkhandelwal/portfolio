@@ -1,5 +1,5 @@
 import { buildSystemPrompt } from "@/lib/knowledge";
-import { llmProvider, streamAnswer, type ChatMsg } from "@/lib/llm";
+import { chatEnabled, streamAnswer, type ChatMsg } from "@/lib/llm";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 function isMsgArray(v: unknown): v is ChatMsg[] {
@@ -15,7 +15,7 @@ function isMsgArray(v: unknown): v is ChatMsg[] {
 }
 
 export async function POST(req: Request) {
-  if (llmProvider() === "none") {
+  if (!chatEnabled()) {
     return Response.json(
       { error: "The AI assistant isn't switched on yet. Please use the contact form instead." },
       { status: 503 },
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     .slice(-12)
     .filter((m) => m.content.trim())
     .map((m) => ({ role: m.role, content: m.content.slice(0, 1500) }));
-  // Gemini wants the conversation to start with a user turn.
+  // Start the conversation at the first user turn (drops the widget greeting).
   while (messages.length && messages[0].role !== "user") messages.shift();
   if (!messages.length || messages[messages.length - 1].role !== "user") {
     return Response.json({ error: "Invalid request." }, { status: 400 });

@@ -1,6 +1,6 @@
 # Manash Khandelwal: portfolio
 
-Next.js 16 (App Router, Turbopack) · Tailwind CSS v4 · Motion · React Bits · Gemini (AI chat) · Brevo / SMTP (contact form)
+Next.js 16 (App Router, Turbopack) · Tailwind CSS v4 · Motion · React Bits · Groq (AI chat) · Brevo / SMTP (contact form)
 
 ## Run it
 
@@ -39,8 +39,7 @@ All optional. Without them the site still works; the chat and form show a friend
 
 | Variable | For |
 |---|---|
-| `GEMINI_API_KEY` | AI chat (from [Google AI Studio](https://aistudio.google.com/apikey)). Optional `GEMINI_MODEL`, default `gemini-2.5-flash`. |
-| `GROQ_API_KEY` | Optional fallback for the chat, used only when no Gemini key is set. |
+| `GROQ_API_KEY` | AI chat (from [console.groq.com/keys](https://console.groq.com/keys)). Optional `GROQ_MODEL`, default `llama-3.3-70b-versatile`. |
 | `CONTACT_TO_EMAIL`, `MAIL_FROM_EMAIL`, `MAIL_FROM_NAME` | Where contact messages go and who they're sent from. |
 | `BREVO_API_KEY` (+ optional `BREVO_LIST_ID`) | Contact form email via Brevo's API (`MAIL_FROM_EMAIL` must be a verified Brevo sender). |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Contact form email via SMTP, used when there's no Brevo key. |
@@ -52,7 +51,7 @@ The contact form allows 5 messages per hour per IP and has a honeypot field agai
 ## Deploy on Vercel
 
 1. Vercel → **Add New → Project** → import `manashkhandelwal/portfolio`. Framework: Next.js (auto-detected); no build settings to change.
-2. **Settings → Environment Variables**: add `GEMINI_API_KEY`, `NEXT_PUBLIC_SITE_URL`, and the contact-form variables above.
+2. **Settings → Environment Variables**: add `GROQ_API_KEY`, `NEXT_PUBLIC_SITE_URL`, and the contact-form variables above.
 3. Deploy. After changing a variable, redeploy so it takes effect.
 
 The in-memory rate limiter is per server instance; for heavy traffic, swap it for Upstash Redis.
