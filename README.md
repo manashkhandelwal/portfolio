@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Manash Khandelwal: portfolio
 
-## Getting Started
+Next.js 16 (App Router, Turbopack) · Tailwind CSS v4 · Motion · React Bits · Gemini (AI chat) · Brevo / SMTP (contact form)
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the keys (optional for local dev)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Checks: `npx tsc --noEmit && npm run lint && npm run build`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+|---|---|
+| **All content** (projects, experience, skills, stats, repo links). Edit here. | `src/content/profile.ts` |
+| Extra facts only the AI chat knows, plus its rules | `src/lib/knowledge.ts` (`EXTRA_NOTES`) |
+| Colours, fonts, light/dark tokens | `src/app/globals.css`, `src/app/layout.tsx` |
+| Sections | `src/components/hero.tsx`, `sections.tsx`, `contact.tsx` |
+| Project illustrations (pure HTML/CSS, no images) | `src/components/project-visuals.tsx` |
+| AI chat widget / API / model providers | `src/components/chat/chat-widget.tsx`, `src/app/api/chat/route.ts`, `src/lib/llm.ts` |
+| Contact API + email | `src/app/api/contact/route.ts`, `src/lib/mail.ts` |
+| Theme (System default, Light, Dark) | `src/lib/theme.ts`, `src/components/theme-toggle.tsx` |
+| React Bits components (vendored, unmodified) | `src/components/reactbits/` |
+| Résumé download | `public/Manash_Khandelwal_Resume.pdf` |
 
-## Learn More
+## Design
 
-To learn more about Next.js, take a look at the following resources:
+- Palette: Cream `#F3EEE3`, Ink Black `#111111`, Burnt Orange `#D9541E` for buttons and accents. Dark mode inverts cream and ink.
+- Type: **Inter Tight** for headlines/UI, **Instrument Serif italic** for accent words, **JetBrains Mono** for labels.
+- Theme: an inline script in `<head>` applies the saved choice before first paint (no flash). "System" follows the OS live.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All optional. Without them the site still works; the chat and form show a friendly "not connected yet" message.
+
+| Variable | For |
+|---|---|
+| `GEMINI_API_KEY` | AI chat (from [Google AI Studio](https://aistudio.google.com/apikey)). Optional `GEMINI_MODEL`, default `gemini-2.5-flash`. |
+| `GROQ_API_KEY` | Optional fallback for the chat, used only when no Gemini key is set. |
+| `CONTACT_TO_EMAIL`, `MAIL_FROM_EMAIL`, `MAIL_FROM_NAME` | Where contact messages go and who they're sent from. |
+| `BREVO_API_KEY` (+ optional `BREVO_LIST_ID`) | Contact form email via Brevo's API (`MAIL_FROM_EMAIL` must be a verified Brevo sender). |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Contact form email via SMTP, used when there's no Brevo key. |
+| `NEXT_PUBLIC_SITE_URL` | The live URL, for SEO/OpenGraph (e.g. `https://your-site.vercel.app`). |
+
+The chat answers only from `profile.ts` + `knowledge.ts`, streams its reply, and allows 20 questions per 10 minutes per IP.
+The contact form allows 5 messages per hour per IP and has a honeypot field against bots.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Vercel → **Add New → Project** → import `manashkhandelwal/portfolio`. Framework: Next.js (auto-detected); no build settings to change.
+2. **Settings → Environment Variables**: add `GEMINI_API_KEY`, `NEXT_PUBLIC_SITE_URL`, and the contact-form variables above.
+3. Deploy. After changing a variable, redeploy so it takes effect.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The in-memory rate limiter is per server instance; for heavy traffic, swap it for Upstash Redis.
+
+## Credits
+
+Animated components from [React Bits](https://reactbits.dev) (MIT + Commons Clause).
