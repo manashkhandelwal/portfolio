@@ -209,6 +209,7 @@ export const education = {
 
 export const achievements: { title: string; detail: string; year: string }[] = [
   { title: "Winner, Web3 track", detail: "Hackaccino 4.0, 100+ teams (CSI, Bennett University)", year: "2026" },
+  { title: "337 LeetCode problems", detail: "185 Medium and 64 Hard, solved in 2025–26", year: "2026" },
   { title: "Certified System Administrator", detail: "ServiceNow CSA", year: "2026" },
   { title: "Top 5% of 4,000+", detail: "NPTEL Business Intelligence & Analytics", year: "2026" },
   { title: "Vice President", detail: "Bennett Cloud Computing Club. Led Cloud 101 for 250+ participants", year: "2024–25" },
