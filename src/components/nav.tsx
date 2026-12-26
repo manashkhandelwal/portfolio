@@ -7,8 +7,8 @@ import { ThemeToggle } from "./theme-toggle";
 import { openChat } from "./chat/chat-events";
 
 const LINKS = [
-  { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
+  { href: "#work", label: "Work" },
   { href: "#projects", label: "Projects" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },

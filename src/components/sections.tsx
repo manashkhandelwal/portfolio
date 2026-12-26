@@ -29,19 +29,14 @@ function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; 
   );
 }
 
-function SectionHeading({ index, eyebrow, title, accent, children }: {
-  index: string; eyebrow: string; title: string; accent: string; children?: ReactNode;
+function SectionHeading({ title, accent, children }: {
+  index?: string; eyebrow?: string; title: string; accent: string; children?: ReactNode;
 }) {
   return (
     <Reveal className="mb-12 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-      <div>
-        <p className="eyebrow mb-4">
-          <span className="text-accent">{index}</span> / {eyebrow}
-        </p>
-        <h2 className="max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-5xl">
-          {title} <span className="font-serif font-normal italic tracking-[-0.02em]">{accent}</span>
-        </h2>
-      </div>
+      <h2 className="max-w-3xl text-[clamp(2.6rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.05em]">
+        {title} {accent}
+      </h2>
       {children}
     </Reveal>
   );

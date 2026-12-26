@@ -1,6 +1,7 @@
 import { Nav } from "@/components/nav";
-import { Hero } from "@/components/hero";
-import { About, Experience, Footer, Projects, Stats, Work } from "@/components/sections";
+import { Hero3D } from "@/components/hero-3d";
+import { Experience3D, Now } from "@/components/experience-3d";
+import { About, Footer, Projects, Work } from "@/components/sections";
 import { Contact } from "@/components/contact";
 import { ChatWidget } from "@/components/chat/chat-widget";
 
@@ -9,10 +10,10 @@ export default function Home() {
     <>
       <Nav />
       <main>
-        <Hero />
-        <Stats />
+        <Hero3D />
+        <Now />
+        <Experience3D />
         <Work />
-        <Experience />
         <Projects />
         <About />
         <Contact />
